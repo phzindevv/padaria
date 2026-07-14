@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pão de Ouro — Sistema da Padaria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="style.css">
+<link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Karla:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<div id="toast-container"></div>
+
+<!-- ================= LOGIN ================= -->
+<section id="login-screen">
+  <div class="login-card">
+    <div class="logo-wrap">
+      <svg viewBox="0 0 200 160">
+        <g class="steam">
+          <path class="steam-line s1" d="M70 62 C 64 48, 80 42, 74 26" />
+          <path class="steam-line s2" d="M100 62 C 94 46, 112 40, 105 20" />
+          <path class="steam-line s3" d="M130 62 C 124 48, 140 42, 134 26" />
+        </g>
+        <path class="loaf" d="M40,102 Q40,72 100,72 Q160,72 160,102 Q160,132 100,137 Q40,132 40,102 Z"/>
+        <path class="loaf-shine" d="M52,96 Q58,80 100,78 Q90,96 60,104 Z"/>
+        <path class="score" d="M68,90 Q73,102 68,116"/>
+        <path class="score" d="M96,88 Q101,102 96,118"/>
+        <path class="score" d="M124,90 Q129,102 124,116"/>
+      </svg>
+    </div>
+    <h1 class="brand-title">Padaria Pão de Ouro</h1>
+    <p class="brand-sub">Sistema da Casa</p>
+
+    <form id="login-form" autocomplete="off">
+      <div class="field">
+        <label for="usuario">Usuário</label>
+        <input type="text" id="usuario" placeholder="seu usuário" required>
+      </div>
+      <div class="field">
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" placeholder="sua senha" required>
+      </div>
+      <button type="submit" class="login-btn" id="login-btn">
+        <span class="btn-text">Entrar</span>
+        <span class="spinner"></span>
+      </button>
+      <div class="login-error" id="login-error">Usuário ou senha incorretos. Tente novamente.</div>
+    </form>
+
+    <div class="hint">Acesso: usuário <b>padeiro</b> · senha <b>pao123</b></div>
+  </div>
+</section>
+
+<!-- ================= DASHBOARD ================= -->
+<section id="dashboard-screen">
+  <div class="topbar">
+    <div class="topbar-brand">
+      <svg viewBox="0 0 200 160">
+        <g class="steam">
+          <path class="steam-line s1" d="M70 62 C 64 48, 80 42, 74 26" />
+          <path class="steam-line s2" d="M100 62 C 94 46, 112 40, 105 20" />
+          <path class="steam-line s3" d="M130 62 C 124 48, 140 42, 134 26" />
+        </g>
+        <path class="loaf" d="M40,102 Q40,72 100,72 Q160,72 160,102 Q160,132 100,137 Q40,132 40,102 Z"/>
+        <path class="score" d="M68,90 Q73,102 68,116"/>
+        <path class="score" d="M96,88 Q101,102 96,118"/>
+        <path class="score" d="M124,90 Q129,102 124,116"/>
+      </svg>
+      <div>
+        <h1>Pão de Ouro</h1>
+        <span>Painel de controle</span>
+      </div>
+    </div>
+    <button class="logout-btn" id="logout-btn">Sair</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="produtos">🥖 Produtos</button>
+    <button class="tab-btn" data-tab="fiados">📒 Fiados</button>
+  </div>
+
+  <div class="view">
+
+    <!-- PRODUTOS -->
+    <div class="view-panel active" id="panel-produtos">
+      <div class="view-header">
+        <div>
+          <h2>Produtos da padaria</h2>
+          <p>Cardápio e estoque de hoje</p>
+        </div>
+      </div>
+      <input type="text" class="search-input" id="search-produtos" placeholder="Buscar produto...">
+      <div class="filters" id="filtros-categoria"></div>
+      <div class="grid" id="grid-produtos"></div>
+    </div>
+
+    <!-- FIADOS -->
+    <div class="view-panel" id="panel-fiados">
+      <div class="view-header">
+        <div>
+          <h2>Caderno de fiados</h2>
+          <p>Controle o que os clientes devem</p>
+        </div>
+      </div>
+
+      <div class="summary-row">
+        <div class="summary-card total">
+          <div class="label">Total em aberto</div>
+          <div class="value mono" id="total-aberto">R$ 0,00</div>
+        </div>
+        <div class="summary-card paid">
+          <div class="label">Total já pago</div>
+          <div class="value mono" id="total-pago">R$ 0,00</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">Clientes devendo</div>
+          <div class="value mono" id="total-clientes">0</div>
+        </div>
+      </div>
+
+      <form class="fiado-form" id="fiado-form">
+        <div class="field">
+          <label for="fiado-cliente">Cliente</label>
+          <input type="text" id="fiado-cliente" placeholder="Nome do cliente" required>
+        </div>
+        <div class="field">
+          <label for="fiado-produto">Produto</label>
+          <select id="fiado-produto" required></select>
+        </div>
+        <div class="field">
+          <label for="fiado-qtd">Quantidade</label>
+          <input type="number" id="fiado-qtd" min="1" value="1" required>
+        </div>
+        <div class="field">
+          <label for="fiado-valor">Valor total</label>
+          <input type="text" id="fiado-valor" class="mono" readonly>
+        </div>
+        <button type="submit" class="add-btn">+ Anotar fiado</button>
+      </form>
+
+      <div class="fiado-list" id="fiado-list"></div>
+    </div>
+
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
